@@ -10,7 +10,7 @@
     content="width=device-width, initial-scale=1.0"
   />
 
-  <title>FUN Laboratory, Hallym University</title>
+  <title>Future Ultra-intelligent Networking (FUN) Laboratory, Hallym University</title>
 
   <!-- Google Font -->
 
@@ -64,7 +64,7 @@
     body {
       width: 100%;
       min-height: 100%;
-      background: #eaf2fb;
+      background: #d7dddc;
       font-family: "Inter", sans-serif;
       overflow-x: hidden;
       overflow-y: auto;
@@ -90,7 +90,7 @@
       width: 100%;
       max-width: 270mm;
       min-height: 100vh;
-      background: whitesmoke;
+      background: #edf0ed;
       box-shadow: 0 10px 35px rgba(0,0,0,0.15);
       position: relative;
       display: flex;
@@ -112,7 +112,7 @@
     .hero {
       padding-top: 30px;
       padding-bottom: 20px;
-      background: linear-gradient(110deg, #edf6ff, #fff7ed 52%, #f0fae9);
+      background: linear-gradient(110deg, #dbe4eb, #e8e0d6 52%, #dce6d7);
       border-top: 5px solid transparent;
       border-image: var(--fun-stripe) 1;
       text-align: center;
@@ -145,7 +145,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: whitesmoke;
+      background: #edf0ed;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid #e5e7eb;
@@ -171,21 +171,28 @@
       user-select: none;
     }
 
-    .nav-btn:hover {
-      background: #fff0dc;
-      color: #713d00;
-      text-decoration: none;
-    }
-
     .nav-btn:focus-visible {
       outline: 2px solid var(--fun-blue);
       outline-offset: 2px;
     }
 
     .nav-btn.active {
-      background: var(--fun-blue);
+      background: var(--fun-blue-ink);
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .nav-btn.active[data-selected-color] {
+      background: color-mix(in srgb, var(--nav-selected-color) 70%, #edf0ed);
+      color: #101820;
+    }
+
+    @media (any-hover: hover) {
+      .nav-btn:hover {
+        background: color-mix(in srgb, var(--nav-hover-color, var(--fun-orange)) 30%, #edf0ed);
+        color: #101820;
+        text-decoration: none;
+      }
     }
 
     /* =======================================================
@@ -196,7 +203,7 @@
       width: 100%;
       overflow: hidden;
       position: relative;
-      background: whitesmoke;
+      background: #edf0ed;
       transition: height 0.4s ease-in-out;
     }
 
@@ -378,7 +385,7 @@
       position: relative;
       top: 10px;
       padding: 0 14px;
-      background: #fafafa;
+      background: #edf0ed;
       font-size: 14px;
       font-weight: 400;
       letter-spacing: 1px;
@@ -394,7 +401,7 @@
       text-align: center;
       font-size: 13px;
       color: #6b7280;
-      background: #eff8e9;
+      background: #dfe8db;
       color: #31542a;
       border-image: var(--fun-stripe) 1;
       margin-top: auto; /* Keeps footer at bottom */
@@ -471,7 +478,7 @@
 
         <div class="container">
 
-          <img src="funlab.png" width="293">
+          <img src="funlab2.png" width="293" alt="Future Ultra-intelligent Networking (FUN) Lab">
 
           <p style="font-size:16px"><br>Research Institute for Data Science and Artificial Intelligence, Hallym University, South Korea
           </p>
@@ -488,7 +495,7 @@
 
           <p class="about-text">
 
-            The Future User-centric Networking (FUN) Lab, directed by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from both Korea and around the world who are interested in joining our research group. Please feel free to contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a> for further information.
+            The Future Ultra-intelligent Networking (FUN) Lab, directed by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from both Korea and around the world who are interested in joining our research group. Please feel free to contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a> for further information.
 
           </p>
 
@@ -1037,10 +1044,22 @@
       let prevTranslate = 0;
       let animationID;
 
+      const navHoverColors = ["var(--fun-blue)", "var(--fun-orange)", "var(--fun-green)"];
+      navBtns.forEach((btn) => {
+        btn.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "touch") return;
+          const index = Math.floor(Math.random() * navHoverColors.length);
+          btn.style.setProperty("--nav-hover-color", navHoverColors[index]);
+        });
+      });
+
       // 1. Navigation Click Listeners
       navBtns.forEach((btn, index) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
+          const selectedColor = btn.style.getPropertyValue("--nav-hover-color") || "var(--fun-blue)";
+          btn.style.setProperty("--nav-selected-color", selectedColor);
+          btn.dataset.selectedColor = "true";
           goToSlide(index, true);
         });
       });
