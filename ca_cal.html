@@ -10,7 +10,7 @@
     content="width=1100"
   />
 
-  <title>CA configuration analyzer - PSHH Laboratory, Sejong University</title>
+  <title>CA Configuration Analyzer - FUN Laboratory, Hallym University</title>
 
   <!-- Google Font -->
 
@@ -35,6 +35,13 @@
   />
 
   <style>
+    :root {
+      --fun-blue: #0077f9;
+      --fun-orange: #ff8e0c;
+      --fun-green: #65d229;
+      --fun-blue-ink: #0053b3;
+      --fun-stripe: linear-gradient(90deg, var(--fun-blue), var(--fun-orange), var(--fun-green));
+    }
     * {
       margin: 0;
       padding: 0;
@@ -49,14 +56,14 @@
     body {
       width: 100%;
       min-height: 100%;
-      background: #d1d5db;
+      background: #d7dddc;
       font-family: "Inter", sans-serif;
       overflow-x: hidden;
       overflow-y: auto;
     }
 
     a {
-      color: #0068FF;
+      color: var(--fun-blue-ink);
     }
 
     .page-wrapper {
@@ -71,7 +78,7 @@
       width: 100%;
       max-width: 270mm;
       min-height: 100vh;
-      background: white;
+      background: #edf0ed;
       box-shadow: 0 10px 35px rgba(0,0,0,0.15);
       position: relative;
       display: flex;
@@ -87,7 +94,9 @@
     .hero {
       padding-top: 30px;
       padding-bottom: 20px;
-      background: #526379;
+      background: linear-gradient(110deg, #dbe4eb, #e8e0d6 52%, #dce6d7);
+      border-bottom: 4px solid transparent;
+      border-image: var(--fun-stripe) 1;
       text-align: center;
     }
 
@@ -100,14 +109,14 @@
       font-size: 36px;
       font-weight: 700;
       letter-spacing: -1.5px;
-      color: #ffffff;
+      color: #101820;
       margin-bottom: 5px;
     }
 
     section {
       padding-top: 30px;
       padding-bottom: 30px;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid #d7dddc;
     }
 
     .section-title {
@@ -136,13 +145,13 @@
       grid-template-columns: 1fr 155px;
       gap: 5px;
       padding: 10px 0;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid #d7dddc;
     }
 
     .project-content p {
       font-size: 15px;
       line-height: 1.7;
-      color: #6b7280;
+      color: #4b5563;
     }
 
     @media screen and (max-width: 600px) {
@@ -162,19 +171,19 @@
 
   margin-top:15px;
 
-  border-left:4px solid #526379;
+  border-left:4px solid var(--fun-blue);
 
   padding:15px;
 
-  background:#f9fafb;
+  background:#e3e9e6;
 
   border-radius:4px;
 }
 
-.good { color: #16a34a; }
+.good { color: #2c6418; }
 
 .medium{
-  color:#ca8a04;
+  color:#8a4800;
 }
 
 .bad{
@@ -183,14 +192,20 @@
 .good, .medium, .bad { font-weight: 600; }
 
 
+    button:hover {
+      filter: brightness(1.12);
+    }
+
     footer {
       padding-top: 20px;
       padding-bottom: 20px;
-      border-top: 1px solid #e5e7eb;
+      border-top: 1px solid #d7dddc;
       text-align: center;
       font-size: 13px;
-      color: #6b7280;
-      background:#c8c8c8;
+      color: #4b5563;
+      background: #dfe8db;
+      border-top: 4px solid transparent;
+      border-image: var(--fun-stripe) 1;
       margin-top: auto; /* Keeps footer at bottom */
     }
   </style>
@@ -213,7 +228,7 @@
 
         <div class="container">
 
-          <img src="logo.png" width="293" height="86">
+          <img src="funlab2.png" width="293" height="86">
 
           <h1>
             <br>CA Configuration Analyzer
@@ -284,7 +299,7 @@
           <button
             onclick="analyzeCA()"
             style="
-              background:#526379;
+              background:var(--fun-blue-ink);
               color:white;
               border:none;
               padding:10px 24px;

@@ -188,7 +188,7 @@
     }
 
     @media (any-hover: hover) {
-      .nav-btn:hover {
+      .nav-btn:not(.active):hover {
         background: color-mix(in srgb, var(--nav-hover-color, var(--fun-orange)) 30%, #edf0ed);
         color: #101820;
         text-decoration: none;
@@ -1045,11 +1045,11 @@
       let animationID;
 
       const navHoverColors = ["var(--fun-blue)", "var(--fun-orange)", "var(--fun-green)"];
+      const randomNavColor = () => navHoverColors[Math.floor(Math.random() * navHoverColors.length)];
       navBtns.forEach((btn) => {
         btn.addEventListener("pointerenter", (event) => {
           if (event.pointerType === "touch") return;
-          const index = Math.floor(Math.random() * navHoverColors.length);
-          btn.style.setProperty("--nav-hover-color", navHoverColors[index]);
+          btn.style.setProperty("--nav-hover-color", randomNavColor());
         });
       });
 
@@ -1057,10 +1057,10 @@
       navBtns.forEach((btn, index) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
-          const selectedColor = btn.style.getPropertyValue("--nav-hover-color") || "var(--fun-blue)";
-          btn.style.setProperty("--nav-selected-color", selectedColor);
-          btn.dataset.selectedColor = "true";
-          goToSlide(index, true);
+          const hoveredColor = e.detail > 0 && e.pointerType !== "touch" && btn.matches(":hover")
+            ? btn.style.getPropertyValue("--nav-hover-color")
+            : "";
+          goToSlide(index, true, hoveredColor || randomNavColor());
         });
       });
 
@@ -1084,12 +1084,19 @@
       });
 
       // 3. Update UI State Function
-      function updateUI() {
-        navBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === currentIndex));
+      function updateUI(selectedColor) {
+        navBtns.forEach((btn, idx) => {
+          const isActive = idx === currentIndex;
+          if (isActive && (selectedColor || !btn.classList.contains("active") || !btn.dataset.selectedColor)) {
+            btn.style.setProperty("--nav-selected-color", selectedColor || randomNavColor());
+            btn.dataset.selectedColor = "true";
+          }
+          btn.classList.toggle("active", isActive);
+        });
       }
 
       // 4. Go to Slide Function
-      function goToSlide(index, updateHash = false) {
+      function goToSlide(index, updateHash = false, selectedColor = "") {
         if (index < 0) index = 0;
         if (index >= slides.length) index = slides.length - 1;
 
@@ -1100,7 +1107,7 @@
         track.style.transition = "transform 0.4s cubic-bezier(.22, .61, .36, 1)";
         track.style.transform = `translateX(${currentTranslate}%)`;
         
-        updateUI();
+        updateUI(selectedColor);
         updateHeight();
 
         if (updateHash) {
@@ -1134,9 +1141,7 @@
       
       window.addEventListener("hashchange", handleHashChange);
       
-      window.addEventListener("load", () => {
-        handleHashChange(); 
-      });
+      handleHashChange();
       
       window.addEventListener("resize", updateHeight);
 
