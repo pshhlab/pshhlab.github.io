@@ -10,7 +10,7 @@
     content="width=device-width, initial-scale=1.0"
   />
 
-  <title>Future Ultra-intelligent Networking (FUN) Laboratory, Hallym University</title>
+  <title>PSHH Laboratory, Hallym University</title>
 
   <!-- Google Font -->
 
@@ -41,14 +41,6 @@
   />
 
   <style>
-    :root {
-      --fun-blue: #0077f9;
-      --fun-orange: #ff8e0c;
-      --fun-green: #65d229;
-      --fun-blue-ink: #0053b3;
-      --fun-stripe: linear-gradient(90deg, var(--fun-blue), var(--fun-orange), var(--fun-green));
-    }
-
 
     * {
       margin: 0;
@@ -64,14 +56,14 @@
     body {
       width: 100%;
       min-height: 100%;
-      background: #d7dddc;
+      background: #d1d5db;
       font-family: "Inter", sans-serif;
       overflow-x: hidden;
       overflow-y: auto;
     }
 
     a {
-      color: var(--fun-blue-ink);
+      color: #0068FF;
     }
 
     /* =======================================================
@@ -90,7 +82,7 @@
       width: 100%;
       max-width: 270mm;
       min-height: 100vh;
-      background: #edf0ed;
+      background: white;
       box-shadow: 0 10px 35px rgba(0,0,0,0.15);
       position: relative;
       display: flex;
@@ -112,9 +104,7 @@
     .hero {
       padding-top: 30px;
       padding-bottom: 20px;
-      background: linear-gradient(110deg, #dbe4eb, #e8e0d6 52%, #dce6d7);
-      border-top: 5px solid transparent;
-      border-image: var(--fun-stripe) 1;
+      background:#526379;
       text-align: center;
     }
 
@@ -133,7 +123,7 @@
 
     .hero p {
       font-size: 14px;
-      color: #334c66;
+      color: #d1d1d1;
       font-weight: 400;
     }
 
@@ -145,7 +135,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #edf0ed;
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid #e5e7eb;
@@ -171,28 +161,16 @@
       user-select: none;
     }
 
-    .nav-btn:focus-visible {
-      outline: 2px solid var(--fun-blue);
-      outline-offset: 2px;
+    .nav-btn:hover {
+      background: #f3f4f6;
+      color: #111827;
+      text-decoration: none;
     }
 
     .nav-btn.active {
-      background: var(--fun-blue);
+      background: #526379;
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
-    }
-
-    .nav-btn.active[data-selected-color] {
-      background: color-mix(in srgb, var(--nav-selected-color) 70%, #edf0ed);
-      color: #ffffff;
-    }
-
-    @media (any-hover: hover) {
-      .nav-btn:not(.active):hover {
-        background: color-mix(in srgb, var(--nav-hover-color, var(--fun-orange)) 30%, #edf0ed);
-        color: #101820;
-        text-decoration: none;
-      }
     }
 
     /* =======================================================
@@ -203,7 +181,7 @@
       width: 100%;
       overflow: hidden;
       position: relative;
-      background: #edf0ed;
+      background: white;
       transition: height 0.4s ease-in-out;
     }
 
@@ -385,7 +363,7 @@
       position: relative;
       top: 10px;
       padding: 0 14px;
-      background: #edf0ed;
+      background: #fafafa;
       font-size: 14px;
       font-weight: 400;
       letter-spacing: 1px;
@@ -401,9 +379,7 @@
       text-align: center;
       font-size: 13px;
       color: #6b7280;
-      background: #dfe8db;
-      color: #31542a;
-      border-image: var(--fun-stripe) 1;
+      background:#c8c8c8;
       margin-top: auto; /* Keeps footer at bottom */
     }
 
@@ -478,7 +454,7 @@
 
         <div class="container">
 
-          <img src="funlab2.png" width="293" alt="Future Ultra-intelligent Networking (FUN) Lab">
+          <img src="logo.png" width="293" height="86" alt="PSHH Logo">
 
           <p style="font-size:16px"><br>Research Institute for Data Science and Artificial Intelligence, Hallym University, South Korea
           </p>
@@ -495,7 +471,7 @@
 
           <p class="about-text">
 
-            The Future Ultra-intelligent Networking (FUN) Lab, directed by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from both Korea and around the world who are interested in joining our research group. Please feel free to contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a> for further information.
+            The Privacy-Sensitive Heterogeneous Hypercomputing (PSHH) Lab, directed by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from both Korea and around the world who are interested in joining our research group. Please feel free to contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a> for further information.
 
           </p>
 
@@ -536,7 +512,7 @@
                       </div>
                       <div class="contact-line">
                           <span class="material-symbols-outlined">mail</span>
-                          <span>funlab4all@gmail.com</span>
+                          <span>pshhlab@gmail.com</span>
                       </div>
                       <br>
                       <div class="contact-line">
@@ -1013,7 +989,7 @@
            FOOTER
       ======================================================== -->
       <footer>
-        © 2026 FUN Lab, Hallym University
+        © 2026 PSHH Lab, Hallym University
       </footer>
 
     </div>
@@ -1044,23 +1020,11 @@
       let prevTranslate = 0;
       let animationID;
 
-      const navHoverColors = ["var(--fun-blue)", "var(--fun-orange)", "var(--fun-green)"];
-      const randomNavColor = () => navHoverColors[Math.floor(Math.random() * navHoverColors.length)];
-      navBtns.forEach((btn) => {
-        btn.addEventListener("pointerenter", (event) => {
-          if (event.pointerType === "touch") return;
-          btn.style.setProperty("--nav-hover-color", randomNavColor());
-        });
-      });
-
       // 1. Navigation Click Listeners
       navBtns.forEach((btn, index) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
-          const hoveredColor = e.detail > 0 && e.pointerType !== "touch" && btn.matches(":hover")
-            ? btn.style.getPropertyValue("--nav-hover-color")
-            : "";
-          goToSlide(index, true, hoveredColor || randomNavColor());
+          goToSlide(index, true);
         });
       });
 
@@ -1084,19 +1048,12 @@
       });
 
       // 3. Update UI State Function
-      function updateUI(selectedColor) {
-        navBtns.forEach((btn, idx) => {
-          const isActive = idx === currentIndex;
-          if (isActive && (selectedColor || !btn.classList.contains("active") || !btn.dataset.selectedColor)) {
-            btn.style.setProperty("--nav-selected-color", selectedColor || randomNavColor());
-            btn.dataset.selectedColor = "true";
-          }
-          btn.classList.toggle("active", isActive);
-        });
+      function updateUI() {
+        navBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === currentIndex));
       }
 
       // 4. Go to Slide Function
-      function goToSlide(index, updateHash = false, selectedColor = "") {
+      function goToSlide(index, updateHash = false) {
         if (index < 0) index = 0;
         if (index >= slides.length) index = slides.length - 1;
 
@@ -1107,7 +1064,7 @@
         track.style.transition = "transform 0.4s cubic-bezier(.22, .61, .36, 1)";
         track.style.transform = `translateX(${currentTranslate}%)`;
         
-        updateUI(selectedColor);
+        updateUI();
         updateHeight();
 
         if (updateHash) {
@@ -1141,7 +1098,9 @@
       
       window.addEventListener("hashchange", handleHashChange);
       
-      handleHashChange();
+      window.addEventListener("load", () => {
+        handleHashChange(); 
+      });
       
       window.addEventListener("resize", updateHeight);
 
@@ -1209,7 +1168,8 @@
     });
   </script>
 
-<!-- Default Statcounter code for the FUN Lab -->
+<!-- Default Statcounter code for PSHH lab
+https://pshhlab.github.io -->
 <script type="text/javascript">
 var sc_project=12714332; 
 var sc_invisible=1; 

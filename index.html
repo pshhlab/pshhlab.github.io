@@ -10,7 +10,7 @@
     content="width=device-width, initial-scale=1.0"
   />
 
-  <title>PSHH Laboratory, Hallym University</title>
+  <title>Future Ultra-intelligent Networking (FUN) Laboratory, Hallym University</title>
 
   <!-- Google Font -->
 
@@ -41,6 +41,14 @@
   />
 
   <style>
+    :root {
+      --fun-blue: #0077f9;
+      --fun-orange: #ff8e0c;
+      --fun-green: #65d229;
+      --fun-blue-ink: #0053b3;
+      --fun-stripe: linear-gradient(90deg, var(--fun-blue), var(--fun-orange), var(--fun-green));
+    }
+
 
     * {
       margin: 0;
@@ -56,14 +64,14 @@
     body {
       width: 100%;
       min-height: 100%;
-      background: #d1d5db;
+      background: #d7dddc;
       font-family: "Inter", sans-serif;
       overflow-x: hidden;
       overflow-y: auto;
     }
 
     a {
-      color: #0068FF;
+      color: var(--fun-blue-ink);
     }
 
     /* =======================================================
@@ -82,7 +90,7 @@
       width: 100%;
       max-width: 270mm;
       min-height: 100vh;
-      background: white;
+      background: #edf0ed;
       box-shadow: 0 10px 35px rgba(0,0,0,0.15);
       position: relative;
       display: flex;
@@ -104,7 +112,9 @@
     .hero {
       padding-top: 30px;
       padding-bottom: 20px;
-      background:#526379;
+      background: linear-gradient(110deg, #dbe4eb, #e8e0d6 52%, #dce6d7);
+      border-top: 5px solid transparent;
+      border-image: var(--fun-stripe) 1;
       text-align: center;
     }
 
@@ -123,7 +133,7 @@
 
     .hero p {
       font-size: 14px;
-      color: #d1d1d1;
+      color: #334c66;
       font-weight: 400;
     }
 
@@ -135,7 +145,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
+      background: #edf0ed;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid #e5e7eb;
@@ -161,16 +171,28 @@
       user-select: none;
     }
 
-    .nav-btn:hover {
-      background: #f3f4f6;
-      color: #111827;
-      text-decoration: none;
+    .nav-btn:focus-visible {
+      outline: 2px solid var(--fun-blue);
+      outline-offset: 2px;
     }
 
     .nav-btn.active {
-      background: #526379;
+      background: var(--fun-blue);
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .nav-btn.active[data-selected-color] {
+      background: color-mix(in srgb, var(--nav-selected-color) 70%, #edf0ed);
+      color: #ffffff;
+    }
+
+    @media (any-hover: hover) {
+      .nav-btn:not(.active):hover {
+        background: color-mix(in srgb, var(--nav-hover-color, var(--fun-orange)) 30%, #edf0ed);
+        color: #101820;
+        text-decoration: none;
+      }
     }
 
     /* =======================================================
@@ -181,7 +203,7 @@
       width: 100%;
       overflow: hidden;
       position: relative;
-      background: white;
+      background: #edf0ed;
       transition: height 0.4s ease-in-out;
     }
 
@@ -363,7 +385,7 @@
       position: relative;
       top: 10px;
       padding: 0 14px;
-      background: #fafafa;
+      background: #edf0ed;
       font-size: 14px;
       font-weight: 400;
       letter-spacing: 1px;
@@ -379,7 +401,9 @@
       text-align: center;
       font-size: 13px;
       color: #6b7280;
-      background:#c8c8c8;
+      background: #dfe8db;
+      color: #31542a;
+      border-image: var(--fun-stripe) 1;
       margin-top: auto; /* Keeps footer at bottom */
     }
 
@@ -434,6 +458,35 @@
       }
     }
 
+    .lab-motto {
+      margin: 1.4rem auto 0;
+      text-align: center;
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--fun-blue-ink);
+    }
+
+    .lab-motto span { display: inline-block; white-space: nowrap; }
+    .lab-motto span:nth-child(1) { color: var(--fun-blue); }
+    .lab-motto span:nth-child(2) { color: var(--fun-orange); }
+    .lab-motto span:nth-child(3) { color: var(--fun-green); }
+
+    @media (max-width: 480px) {
+      .lab-motto span { display: block; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lab-motto span { animation: lab-motto-in .55s ease-out both; }
+      .lab-motto span:nth-child(2) { animation-delay: .16s; }
+      .lab-motto span:nth-child(3) { animation-delay: .32s; }
+      @keyframes lab-motto-in {
+        from { opacity: 0; transform: translateY(.35em); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
   </style>
 
 </head>
@@ -454,7 +507,7 @@
 
         <div class="container">
 
-          <img src="logo.png" width="293" height="86" alt="PSHH Logo">
+          <img src="funlab.png" width="293" alt="Future Ultra-intelligent Networking (FUN) Lab">
 
           <p style="font-size:16px"><br>Research Institute for Data Science and Artificial Intelligence, Hallym University, South Korea
           </p>
@@ -471,9 +524,12 @@
 
           <p class="about-text">
 
-            The Privacy-Sensitive Heterogeneous Hypercomputing (PSHH) Lab, directed by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from both Korea and around the world who are interested in joining our research group. Please feel free to contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a> for further information.
+            The Future Ultra-intelligent Networking (FUN) Lab, led by <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Dr. Nhu-Ngoc Dao</a>, is part of the Research Institute for Data Science and Artificial Intelligence at Hallym University, South Korea. Our research explores fundamental challenges at the intersection of programmable networking, mobile computing, and wireless communications, with the goal of enabling intelligent, scalable, and privacy-aware networked systems for the 6G era and beyond. We warmly welcome students from Korea and around the world who are interested in joining our research group. For further information, please contact <a target="_blank" rel="noopener noreferrer" href="https://nndao.github.io">Ngoc</a>.
 
           </p>
+          <blockquote class="lab-motto">
+            <span>Think smart</span> &sdot; <span>Research hard</span> &sdot; <span>Have FUN!</span>
+          </blockquote>
 
         </div>
 
@@ -512,7 +568,7 @@
                       </div>
                       <div class="contact-line">
                           <span class="material-symbols-outlined">mail</span>
-                          <span>pshhlab@gmail.com</span>
+                          <span>funlab4all@gmail.com</span>
                       </div>
                       <br>
                       <div class="contact-line">
@@ -989,7 +1045,7 @@
            FOOTER
       ======================================================== -->
       <footer>
-        © 2026 PSHH Lab, Hallym University
+        © 2026 FUN Lab, Hallym University
       </footer>
 
     </div>
@@ -1020,11 +1076,23 @@
       let prevTranslate = 0;
       let animationID;
 
+      const navHoverColors = ["var(--fun-blue)", "var(--fun-orange)", "var(--fun-green)"];
+      const randomNavColor = () => navHoverColors[Math.floor(Math.random() * navHoverColors.length)];
+      navBtns.forEach((btn) => {
+        btn.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "touch") return;
+          btn.style.setProperty("--nav-hover-color", randomNavColor());
+        });
+      });
+
       // 1. Navigation Click Listeners
       navBtns.forEach((btn, index) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
-          goToSlide(index, true);
+          const hoveredColor = e.detail > 0 && e.pointerType !== "touch" && btn.matches(":hover")
+            ? btn.style.getPropertyValue("--nav-hover-color")
+            : "";
+          goToSlide(index, true, hoveredColor || randomNavColor());
         });
       });
 
@@ -1048,12 +1116,19 @@
       });
 
       // 3. Update UI State Function
-      function updateUI() {
-        navBtns.forEach((btn, idx) => btn.classList.toggle("active", idx === currentIndex));
+      function updateUI(selectedColor) {
+        navBtns.forEach((btn, idx) => {
+          const isActive = idx === currentIndex;
+          if (isActive && (selectedColor || !btn.classList.contains("active") || !btn.dataset.selectedColor)) {
+            btn.style.setProperty("--nav-selected-color", selectedColor || randomNavColor());
+            btn.dataset.selectedColor = "true";
+          }
+          btn.classList.toggle("active", isActive);
+        });
       }
 
       // 4. Go to Slide Function
-      function goToSlide(index, updateHash = false) {
+      function goToSlide(index, updateHash = false, selectedColor = "") {
         if (index < 0) index = 0;
         if (index >= slides.length) index = slides.length - 1;
 
@@ -1064,7 +1139,7 @@
         track.style.transition = "transform 0.4s cubic-bezier(.22, .61, .36, 1)";
         track.style.transform = `translateX(${currentTranslate}%)`;
         
-        updateUI();
+        updateUI(selectedColor);
         updateHeight();
 
         if (updateHash) {
@@ -1098,9 +1173,7 @@
       
       window.addEventListener("hashchange", handleHashChange);
       
-      window.addEventListener("load", () => {
-        handleHashChange(); 
-      });
+      handleHashChange();
       
       window.addEventListener("resize", updateHeight);
 
@@ -1168,8 +1241,7 @@
     });
   </script>
 
-<!-- Default Statcounter code for PSHH lab
-https://pshhlab.github.io -->
+<!-- Default Statcounter code for the FUN Lab -->
 <script type="text/javascript">
 var sc_project=12714332; 
 var sc_invisible=1; 
